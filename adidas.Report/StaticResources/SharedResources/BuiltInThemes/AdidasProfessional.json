@@ -1,0 +1,175 @@
+{
+  "name": "AdidasProfessional",
+  "dataColors": [
+    "#111827",
+    "#2D6A4F",
+    "#0F766E",
+    "#667085",
+    "#3B82F6",
+    "#F59E0B",
+    "#7C3AED"
+  ],
+  "tableAccent": "#2D6A4F",
+  "good": "#2D6A4F",
+  "neutral": "#D7A738",
+  "bad": "#D92D20",
+  "maximum": "#2D6A4F",
+  "minimum": "#DCE6E1",
+  "null": "#98A2B3",
+  "hyperlink": "#175CD3",
+  "visitedHyperlink": "#6941C6",
+  "foreground": "#101828",
+  "foregroundNeutralSecondary": "#475467",
+  "foregroundNeutralTertiary": "#667085",
+  "foregroundNeutralLight": "#98A2B3",
+  "background": "#EEF2EF",
+  "backgroundLight": "#FFFFFF",
+  "backgroundNeutral": "#EAECF0",
+  "backgroundDark": "#D0D5DD",
+  "accent": "#2D6A4F",
+  "shapeStroke": "#E4E7EC",
+  "disabledText": "#98A2B3",
+  "center": "#FFFFFF",
+  "textClasses": {
+    "callout": {
+      "fontSize": 22,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#101828"
+    },
+    "title": {
+      "fontSize": 15,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#101828"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#101828"
+    },
+    "label": {
+      "fontSize": 10.5,
+      "fontFace": "Segoe UI",
+      "color": "#475467"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "width": 1,
+            "radius": 12,
+            "color": {
+              "solid": {
+                "color": "#E2E8E4"
+              }
+            }
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "preset": "Custom",
+            "angle": 90,
+            "shadowDistance": 3,
+            "shadowBlur": 8,
+            "shadowSpread": 0,
+            "transparency": 90
+          }
+        ],
+        "padding": [
+          {
+            "left": 16,
+            "top": 14,
+            "right": 16,
+            "bottom": 16
+          }
+        ],
+        "categoryAxis": [
+          {
+            "showAxisTitle": false,
+            "maxMarginFactor": 50,
+            "gridlineStyle": "solid",
+            "gridlineColor": {
+              "solid": {
+                "color": "#E9EEEA"
+              }
+            },
+            "concatenateLabels": false,
+            "titleFontSize": 10.5,
+            "fontSize": 10.5,
+            "labelColor": {
+              "solid": {
+                "color": "#66756B"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "showAxisTitle": false,
+            "maxMarginFactor": 50,
+            "gridlineStyle": "solid",
+            "gridlineColor": {
+              "solid": {
+                "color": "#E9EEEA"
+              }
+            },
+            "titleFontSize": 10.5,
+            "fontSize": 10.5,
+            "labelColor": {
+              "solid": {
+                "color": "#66756B"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#143D2C"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "left": 24,
+            "top": 6,
+            "right": 24,
+            "bottom": 6
+          }
+        ]
+      }
+    }
+  }
+}

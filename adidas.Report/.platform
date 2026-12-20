@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "adidas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b5c0fe23-4b3b-47f3-b1bb-766f6e3cf163"
+  }
+}

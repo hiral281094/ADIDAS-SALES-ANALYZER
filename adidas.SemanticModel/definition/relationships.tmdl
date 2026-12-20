@@ -1,0 +1,10 @@
+relationship 99c0d4a0-c5e2-48b9-8b5f-6c9296627baf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Table1.'Invoice Date'
+	toColumn: LocalDateTable_e8ee633a-166b-4eac-8caa-036a087b35f1.Date
+
+relationship f16f13c7-df90-4deb-8567-6cb3a62f6ba8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Data Sales Adidas'.'Invoice Date'
+	toColumn: LocalDateTable_012ddc0e-13b1-47e1-b93f-737d159574ce.Date
+

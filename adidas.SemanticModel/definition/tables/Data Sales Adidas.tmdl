@@ -1,0 +1,192 @@
+table 'Data Sales Adidas'
+	lineageTag: 90030929-1e5a-47c9-affe-45d4e0cf6484
+
+	measure Total_profit = SUM('Data Sales Adidas'[Operating Profit])
+		lineageTag: f3fddbc7-02f7-4a85-a6c6-11cd8cf061a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_unit = SUM('Data Sales Adidas'[Units Sold])
+		formatString: 0
+		lineageTag: ae5885df-0f51-4e8e-b0de-fda08ae897ed
+
+	measure Avg_price = AVERAGE('Data Sales Adidas'[Price per Unit])
+		lineageTag: c3c93ab4-85fb-4dd9-be43-dc95466b3546
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Avg_margin = AVERAGE('Data Sales Adidas'[Operating Margin])
+		lineageTag: 4ed5827e-2e10-42b6-924d-9224e549161c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_sales = SUM('Data Sales Adidas'[Total Sales])
+		lineageTag: 210c66f1-53c4-4772-90d0-5ffd14333216
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Profit_margin = DIVIDE([Total_profit],[Total_sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 99e5e1bc-6425-4593-951f-de11d0291818
+
+	measure Total_transactions = COUNTROWS('Data Sales Adidas')
+		formatString: 0
+		lineageTag: 59935c20-9976-4d9f-9b48-f0f6713667ed
+
+	measure Top_retailer = VAR RetailerTable=TOPN(1,ADDCOLUMNS(VALUES('Data Sales Adidas'[Retailer]),"SalesAmount",[Total_sales]),[SalesAmount],DESC) RETURN CONCATENATEX(RetailerTable, 'Data Sales Adidas'[Retailer],",")
+		lineageTag: 9e355e42-36e3-4198-a895-3aa695e4e30b
+
+	measure Best_sales_method = VAR MethodTable=TOPN(1,ADDCOLUMNS(VALUES('Data Sales Adidas'[Sales Method]),"SalesAmount",[Total_sales]),[SalesAmount],DESC) RETURN CONCATENATEX(MethodTable,'Data Sales Adidas'[Sales Method],",")
+		lineageTag: c4b9b207-afba-4ba7-a4da-1a4c57da2e52
+
+	measure Average_sales = AVERAGE('Data Sales Adidas'[Total Sales])
+		lineageTag: 4c6d60a5-35c5-47e4-8388-6b3050efd561
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Average_profit = AVERAGE('Data Sales Adidas'[Operating Profit])
+		lineageTag: c9ff5b51-17a7-4fcb-9381-9f44bb8b0787
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_retailer = DISTINCTCOUNT('Data Sales Adidas'[Retailer ID])
+		formatString: 0
+		lineageTag: f62e6732-cb6f-4f15-8eb9-2cc907968885
+
+	column Retailer
+		dataType: string
+		lineageTag: 8535e4c3-301e-44eb-8c10-be166338e96e
+		summarizeBy: none
+		sourceColumn: Retailer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retailer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: c99485a1-2e96-4fba-a7ac-93895c032f37
+		summarizeBy: count
+		sourceColumn: Retailer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 798f8361-770d-4650-823b-756121f73536
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		variation Variation
+			isDefault
+			relationship: f16f13c7-df90-4deb-8567-6cb3a62f6ba8
+			defaultHierarchy: LocalDateTable_012ddc0e-13b1-47e1-b93f-737d159574ce.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Region
+		dataType: string
+		lineageTag: 5e55bf32-e89b-40e5-b205-1f6679124eb7
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: d535dc85-d49f-48e2-ad2a-855aaf6c55f7
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 089a28f5-050f-420a-895f-8c45c0b3845c
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 09e446f6-4712-45c2-b790-4322cbe773b7
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price per Unit'
+		dataType: double
+		lineageTag: 6988181b-9db1-492e-abc5-0bde48c156cb
+		summarizeBy: sum
+		sourceColumn: Price per Unit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Units Sold'
+		dataType: int64
+		formatString: 0
+		lineageTag: 85382d41-8c95-4958-8971-e146fa242841
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Sales'
+		dataType: double
+		lineageTag: 31212180-0a39-456d-b933-4d577b3a35f0
+		summarizeBy: sum
+		sourceColumn: Total Sales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Operating Profit'
+		dataType: double
+		lineageTag: 899e9f70-45cf-4fa4-92e4-fcd817b19b7d
+		summarizeBy: sum
+		sourceColumn: Operating Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Operating Margin'
+		dataType: double
+		lineageTag: 88b82fac-7000-4ee2-833f-dc4f791fdc72
+		summarizeBy: sum
+		sourceColumn: Operating Margin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Sales Method'
+		dataType: string
+		lineageTag: cc85175f-69ed-4442-bcb9-46d2d0afffcf
+		summarizeBy: none
+		sourceColumn: Sales Method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Sales Adidas' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\hiral\Desktop\Addidas\Adidas US Sales Datasets.xlsx"), null, true),
+				    #"Data Sales Adidas_Sheet" = Source{[Item="Data Sales Adidas",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Data Sales Adidas_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Retailer", type text}, {"Retailer ID", Int64.Type}, {"Invoice Date", type date}, {"Region", type text}, {"State", type text}, {"City", type text}, {"Product", type text}, {"Price per Unit", type number}, {"Units Sold", Int64.Type}, {"Total Sales", type number}, {"Operating Profit", type number}, {"Operating Margin", type number}, {"Sales Method", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

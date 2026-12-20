@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Table1","Data Sales Adidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Table1
+ref table DateTableTemplate_0caee540-a274-4532-a63a-99e4799b4e00
+ref table LocalDateTable_e8ee633a-166b-4eac-8caa-036a087b35f1
+ref table 'Data Sales Adidas'
+ref table LocalDateTable_012ddc0e-13b1-47e1-b93f-737d159574ce
+
+ref cultureInfo en-US
+
